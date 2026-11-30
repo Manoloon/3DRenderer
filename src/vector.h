@@ -21,6 +21,7 @@ vec2_t vec2_add(vec2_t a,vec2_t b);
 vec2_t vec2_sub(vec2_t a,vec2_t b);
 vec2_t vec2_mult(vec2_t a, float factor);
 vec2_t vec2_div(vec2_t a, float factor);
+vec2_t vec2_normalized(vec2_t vec);
 /// Vector3D 
 float vec3_length(vec3_t v);
 float vec3_length_squared(vec3_t v);
@@ -30,6 +31,7 @@ vec3_t vec3_mult(vec3_t a , float factor);
 vec3_t vec3_div(vec3_t a , float factor);
 vec3_t vec3_projection(vec3_t v);
 vec3_t vec3_cross_product(vec3_t a , vec3_t b);
+vec3_t vec3_normalized(vec3_t vec);
 float vec3_dot_product(vec3_t a , vec3_t b);
 vec3_t vec3_rotate_x(vec3_t vec,float angle);
 vec3_t vec3_rotate_y(vec3_t vec,float angle);

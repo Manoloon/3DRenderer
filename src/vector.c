@@ -40,6 +40,21 @@ vec2_t vec2_div(vec2_t a, float factor)
     return new_vec;
 }
 
+vec2_t vec2_normalized(vec2_t vec)
+{
+    float magnitud = vec2_length(vec);
+    if(magnitud == 0)
+    {
+        return vec;
+    }
+    vec2_t new_vec = 
+    {
+        .x = vec.x /= magnitud,
+        .y = vec.y /= magnitud
+    };
+    return new_vec;
+}
+
 float vec3_length(vec3_t v)
 {
     return sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
@@ -98,9 +113,25 @@ vec3_t vec3_cross_product(vec3_t a, vec3_t b)
     return new_vec;
 }
 
+vec3_t vec3_normalized(vec3_t vec)
+{
+    float magnitud = vec3_length(vec);
+    if(magnitud == 0)
+    {
+        return vec;
+    }
+    vec3_t new_vec = 
+    {
+        .x = vec.x /= magnitud,
+        .y = vec.y /= magnitud,
+        .z = vec.z /= magnitud
+    };
+    return new_vec;
+}
+
 float vec3_dot_product(vec3_t a, vec3_t b)
 {
-    return 0.0f;
+    return 0.0;
 }
 
 vec3_t vec3_rotate_z(vec3_t vec, float angle)
