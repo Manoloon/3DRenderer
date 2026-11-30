@@ -24,9 +24,19 @@ vec2_t vec2_sub(vec2_t a, vec2_t b)
     return new_vec;
 }
 
-vec2_t vec2_mult(vec2_t a, vec2_t b)
+vec2_t vec2_mult(vec2_t a, float factor)
 {
-    vec2_t new_vec = {a.x * b.x, a.y * b.y};
+    vec2_t new_vec = {a.x * factor, a.y * factor};
+    return new_vec;
+}
+
+vec2_t vec2_div(vec2_t a, float factor)
+{
+    if (factor <= 0.0)
+    {
+        return a;
+    }
+    vec2_t new_vec = {a.x / factor, a.y / factor};
     return new_vec;
 }
 
@@ -52,22 +62,45 @@ vec3_t vec3_sub(vec3_t a, vec3_t b)
     return new_vec;
 }
 
-vec3_t vec3_mult(vec3_t a, vec3_t b)
+vec3_t vec3_mult(vec3_t a, float factor)
 {
-    vec3_t new_vec = {a.x * b.x, a.y * b.y, a.z * b.z};
+    vec3_t new_vec = {a.x * factor, a.y * factor, a.z * factor};
+    return new_vec;
+}
+
+vec3_t vec3_div(vec3_t a, float factor)
+{
+    if (factor <= 0.0)
+    {
+        return a;
+    }
+    vec3_t new_vec = {a.x / factor, a.y / factor, a.z / factor};
     return new_vec;
 }
 
 vec3_t vec3_projection(vec3_t v)
 {
-    if(v.z < 1.0)
+    if (v.z < 1.0)
     {
-        vec3_t result = {v.x , v.y, 1};
+        vec3_t result = {v.x, v.y, 1};
         return result;
     }
     const float Rz = 1.f / v.z;
     vec3_t result = {v.x * Rz, v.y * Rz, 1};
     return result;
+}
+
+vec3_t vec3_cross_product(vec3_t a, vec3_t b)
+{
+    vec3_t new_vec = {.x = a.y * b.z - a.z * b.y,
+                      .y = a.z * b.x - a.x * b.z,
+                      .z = a.x * b.y - a.y * b.x};
+    return new_vec;
+}
+
+float vec3_dot_product(vec3_t a, vec3_t b)
+{
+    return 0.0f;
 }
 
 vec3_t vec3_rotate_z(vec3_t vec, float angle)
