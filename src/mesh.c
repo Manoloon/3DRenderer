@@ -47,15 +47,38 @@ void update_mesh(vec2_t position,float FOV, vec3_t rot_speed,vec3_t camera)
         face_vertices[2] =dynArray_get_item(mesh.vertices,current_face->c-1); 
 
         triangle_t projected_triangle;
-        
+        vec3_t transformed_vertex[3];
         for(int j = 0; j < 3;j++)
         {
             vec3_t transform_vertex = *face_vertices[j];
             transform_vertex = vec3_rotate_x(transform_vertex,mesh.rotation.x);
             transform_vertex = vec3_rotate_y(transform_vertex,mesh.rotation.y);
             transform_vertex = vec3_rotate_z(transform_vertex,mesh.rotation.z);
-            transform_vertex.z -= camera.z;
-            vec2_t projected_point = project2D(FOV,transform_vertex);
+            transform_vertex.z += 5;
+            transformed_vertex[j] = transform_vertex;
+        }
+        // TODO : backface culling check
+        vec3_t vecA = transformed_vertex[0];
+        vec3_t vecB = transformed_vertex[1];
+        vec3_t vecC = transformed_vertex[2];
+        // phase 1 : find vec B-A an C-A
+        vec3_t diffBA = vec3_sub(vecB,vecA);
+        vec3_t diffCA = vec3_sub(vecC,vecA);
+        // phase 2 : thake their cross product and find the perpendicular normal N
+        vec3_t normal = vec3_cross_product(diffBA,diffCA);
+        // phase 3 : find the cam ray vector by substracting the cam position from vecA
+        vec3_t cam_ray = vec3_sub(camera,vecA);
+        // phase 4 : take the dot product between the normal and the cam_ray
+        float facing = vec3_dot3D(normal,cam_ray);
+        // phase 5 : if the dot product < 0 return false;
+        if(facing < 0)
+        {
+            continue;
+        }
+///////////////////////////////////////////
+        for(int j = 0; j < 3;j++)
+        {
+            vec2_t projected_point = project2D(FOV,transformed_vertex[j]);
             projected_point.x += position.x;
             projected_point.y += position.y;
             projected_triangle.points[j] = projected_point;

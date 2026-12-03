@@ -19,7 +19,7 @@ static int mouse_y;
 static bool left_click;
 uint32_t prev_frame_time = 0;
 
-vec3_t camera ={0.0,0.0,-10.0};
+vec3_t camera ={0.0,0.0,0.0};
 
 // remember 0xFFEE1100 -> 0xAA-RR-GG-BB
 bool begin_play(char* _filename)
