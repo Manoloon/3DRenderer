@@ -44,7 +44,7 @@ void update_vertex_cube(float FOV, vec3_t rot_speed,vec3_t camera)
         vec3_t transform_point = vec3_rotate_x(point,obj_rotation.x);
         transform_point = vec3_rotate_y(transform_point,obj_rotation.y);
         transform_point = vec3_rotate_z(transform_point,obj_rotation.z);
-        transform_point.z -= 5;
+        transform_point.z -= camera.z + 10;
         projected_points[i] = project2D(FOV,transform_point);
     }
 }

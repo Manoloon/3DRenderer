@@ -1,90 +1,90 @@
 #include "mesh.h"
 #include "display.h"
-#include "parser.h"
 #include "exercises.h"
-#include "triangle.h"
 #include "globals.h"
+#include "parser.h"
+#include "triangle.h"
 
-mesh_t mesh =
-    {
-        .vertices = NULL,
-        .faces = NULL,
-        .rotation = {0.0,0.0,0.0}
-    };
-dynarray_t* triangles_to_render = NULL;
+mesh_t mesh = {.vertices = NULL, .faces = NULL, .rotation = {0.0, 0.0, 0.0}};
+dynarray_t *triangles_to_render = NULL;
 
-bool create_mesh(char* filename)
+bool create_mesh(char *filename)
 {
     triangles_to_render = dynArray_create(sizeof(triangle_t));
-    if(triangles_to_render == NULL)
+    if (triangles_to_render == NULL)
     {
-        fprintf(stderr,"Create Mesh: failed to load obj file\n");
+        fprintf(stderr, "Create Mesh: failed to load obj file\n");
         return false;
     }
-    const char* file = "assets/cube.obj";
+    const char *file = "assets/cube.obj";
     // loading obj
-    if(filename != NULL)
+    if (filename != NULL)
     {
         file = filename;
     }
-    
-    bool bsuccess = start_parsing(file,&mesh);
+
+    bool bsuccess = start_parsing(file, &mesh);
     return bsuccess;
 }
-void update_mesh(vec2_t position,float FOV, vec3_t rot_speed,vec3_t camera)
+void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
 {
-    int faces_num = (int) dynArray_get_length(mesh.faces);
+    int faces_num = (int)dynArray_get_length(mesh.faces);
     mesh.rotation.x += rot_speed.x;
     mesh.rotation.y += rot_speed.y;
     mesh.rotation.z += rot_speed.z;
 
-    for(int i = 0; i < faces_num;i++)
+    for (int i = 0; i < faces_num; i++)
     {
-        face_t* current_face = dynArray_get_item(mesh.faces,i);
-        vec3_t* face_vertices[3];
-        face_vertices[0] =dynArray_get_item(mesh.vertices,current_face->a-1); 
-        face_vertices[1] =dynArray_get_item(mesh.vertices,current_face->b-1);
-        face_vertices[2] =dynArray_get_item(mesh.vertices,current_face->c-1); 
+        face_t *current_face = dynArray_get_item(mesh.faces, i);
+        vec3_t *face_vertices[3];
+        face_vertices[0] = dynArray_get_item(mesh.vertices, current_face->a - 1);
+        face_vertices[1] = dynArray_get_item(mesh.vertices, current_face->b - 1);
+        face_vertices[2] = dynArray_get_item(mesh.vertices, current_face->c - 1);
 
         triangle_t projected_triangle;
+        // Transform vertex
         vec3_t transformed_vertex[3];
-        for(int j = 0; j < 3;j++)
+        for (int j = 0; j < 3; j++)
         {
             vec3_t transform_vertex = *face_vertices[j];
-            transform_vertex = vec3_rotate_x(transform_vertex,mesh.rotation.x);
-            transform_vertex = vec3_rotate_y(transform_vertex,mesh.rotation.y);
-            transform_vertex = vec3_rotate_z(transform_vertex,mesh.rotation.z);
-            transform_vertex.z += 5;
+            transform_vertex = vec3_rotate_x(transform_vertex, mesh.rotation.x);
+            transform_vertex = vec3_rotate_y(transform_vertex, mesh.rotation.y);
+            transform_vertex = vec3_rotate_z(transform_vertex, mesh.rotation.z);
+            transform_vertex.z -= camera.z + 10;
             transformed_vertex[j] = transform_vertex;
         }
-        // TODO : backface culling check
-        vec3_t vecA = transformed_vertex[0];
-        vec3_t vecB = transformed_vertex[1];
-        vec3_t vecC = transformed_vertex[2];
-        // phase 1 : find vec B-A an C-A
-        vec3_t diffBA = vec3_sub(vecB,vecA);
-        vec3_t diffCA = vec3_sub(vecC,vecA);
-        // phase 2 : thake their cross product and find the perpendicular normal N
-        vec3_t normal = vec3_cross_product(diffBA,diffCA);
-        // phase 3 : find the cam ray vector by substracting the cam position from vecA
-        vec3_t cam_ray = vec3_sub(camera,vecA);
-        // phase 4 : take the dot product between the normal and the cam_ray
-        float facing = vec3_dot3D(normal,cam_ray);
-        // phase 5 : if the dot product < 0 return false;
-        if(facing < 0)
+        // backface culling check
+        if (turn_culling_on)
         {
-            continue;
+            vec3_t vecA = transformed_vertex[0];
+            vec3_t vecB = transformed_vertex[1];
+            vec3_t vecC = transformed_vertex[2];
+            // phase 1 : find vec B-A an C-A
+            vec3_t diffBA = vec3_sub(vecB, vecA);
+            vec3_t diffCA = vec3_sub(vecC, vecA);
+            // phase 2 : thake their cross product and find the perpendicular normal N
+            vec3_t normal = vec3_cross_product(diffBA, diffCA);
+            // phase 3 : find the cam ray vector by substracting the cam position from vecA
+            vec3_t cam_ray = vec3_sub(camera, vecA);
+            // phase 4 : take the dot product between the normal and the cam_ray
+            float facing = vec3_dot3D(normal, cam_ray);
+            // phase 5 : if the dot product < 0 return false;
+            if (facing < 0)
+            {
+                continue;
+            }
         }
-///////////////////////////////////////////
-        for(int j = 0; j < 3;j++)
+        ///////////////////////////////////////////
+        // Project them only if not being culled
+        for (int j = 0; j < 3; j++)
         {
-            vec2_t projected_point = project2D(FOV,transformed_vertex[j]);
+            vec2_t projected_point = project2D(FOV, transformed_vertex[j]);
             projected_point.x += position.x;
             projected_point.y += position.y;
             projected_triangle.points[j] = projected_point;
         }
-        uint8_t bSuccess = dynArray_push_back(triangles_to_render,&projected_triangle);
-        if(bSuccess != 0)
+        uint8_t bSuccess = dynArray_push_back(triangles_to_render, &projected_triangle);
+        if (bSuccess != 0)
         {
             exit(EXIT_FAILURE);
         }
@@ -100,13 +100,16 @@ void draw_mesh(void)
         draw_rect(triangle->points[0].x, triangle->points[0].y, 3, 3, 0xFFFF00FF);
         draw_rect(triangle->points[1].x, triangle->points[1].y, 3, 3, 0xFFFF00FF);
         draw_rect(triangle->points[2].x, triangle->points[2].y, 3, 3, 0xFFFF00FF);
-        draw_triangle(triangle->points[0].x,
-                      triangle->points[0].y,
-                      triangle->points[1].x,
-                      triangle->points[1].y,
-                      triangle->points[2].x,
-                      triangle->points[2].y,
-                      0xFFFF0000);
+        if (show_faces)
+        {
+            draw_triangle(triangle->points[0].x,
+                          triangle->points[0].y,
+                          triangle->points[1].x,
+                          triangle->points[1].y,
+                          triangle->points[2].x,
+                          triangle->points[2].y,
+                          0xFFFF0000);
+        }
     }
     dynArray_clear(triangles_to_render);
 }

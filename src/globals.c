@@ -1,6 +1,8 @@
 #include "globals.h"
 
 bool is_app_running = false;
+bool show_faces = true;
+bool turn_culling_on = true;
 int is_fullScreen = false;
 uint32_t window_width = 640;
 uint32_t window_height = 480;

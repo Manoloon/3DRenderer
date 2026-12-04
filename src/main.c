@@ -78,20 +78,26 @@ int process_input(void)
                         world_position.x +=1;
                     return 0;
                 case SDLK_UP:
-                    if(rotation_speed.y < 0.1)
-                        rotation_speed.y +=0.001;
-                    return 0;
-                case SDLK_DOWN:
-                    if(rotation_speed.y > -0.1)
-                        rotation_speed.y -=0.001;
-                    return 0;
-                case SDLK_RIGHT:
                     if(rotation_speed.x < 0.1)
                         rotation_speed.x +=0.001;
                     return 0;
-                case SDLK_LEFT:
+                case SDLK_DOWN:
                     if(rotation_speed.x > -0.1)
                         rotation_speed.x -=0.001;
+                    return 0;
+                case SDLK_RIGHT:
+                    if(rotation_speed.y < 0.1)
+                        rotation_speed.y +=0.001;
+                    return 0;
+                case SDLK_LEFT:
+                    if(rotation_speed.y > -0.1)
+                        rotation_speed.y -=0.001;
+                    return 0;
+                case SDLK_m:
+                    show_faces = !show_faces;
+                    return 0;
+                case SDLK_c:
+                    turn_culling_on = !turn_culling_on;
                     return 0;
                 case SDLK_SPACE:
                     rotation_speed.z = rotation_speed.z == 0.0 ? 0.005 : 0.0; 
