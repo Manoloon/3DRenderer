@@ -61,9 +61,12 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
             vec3_t vecC = transformed_vertex[2];
             // phase 1 : find vec B-A an C-A
             vec3_t diffBA = vec3_sub(vecB, vecA);
+            vec3_normalized(&diffBA);
             vec3_t diffCA = vec3_sub(vecC, vecA);
+            vec3_normalized(&diffCA);
             // phase 2 : thake their cross product and find the perpendicular normal N
             vec3_t normal = vec3_cross_product(diffBA, diffCA);
+            vec3_normalized(&normal);
             // phase 3 : find the cam ray vector by substracting the cam position from vecA
             vec3_t cam_ray = vec3_sub(camera, vecA);
             // phase 4 : take the dot product between the normal and the cam_ray
