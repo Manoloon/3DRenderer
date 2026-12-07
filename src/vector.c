@@ -12,12 +12,14 @@ float vec2_length_squared(vec2_t v)
     return v.x * v.x + v.y * v.y;
 }
 
-void vec2_swap(vec2_t *v0, vec2_t *v1)
+void vec2_swap(int* x0,int* y0,int* x1,int* y1)
 {
-    vec2_t* temp = v0;
-    v0 = v1;
-    v1 = temp;
-    temp = NULL;
+    int xtemp = *x0;
+    int ytemp = *y0;
+    *x0 = *x1;
+    *y0 = *y1;
+    *x1 = xtemp;
+    *y1 = ytemp;
 }
 
 vec2_t vec2_add(vec2_t a, vec2_t b)

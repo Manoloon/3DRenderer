@@ -1,39 +1,53 @@
 #include "triangle.h"
+#include "display.h"
 #include "vector.h"
 
-void draw_filled_triangle(vec2_t v0, vec2_t v1, vec2_t v2, uint32_t color)
+void draw_filled_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32_t color)
 {
     // sort vectors by y
-    if(v0.y > v1.y)
+    if(y0 > y1)
     {
-        vec2_swap(&v0,&v1);
+        vec2_swap(&x0,&y0,&x1,&y1);
     }
-    if(v1.y > v2.y)
+    if(y1 > y2)
     {
-        vec2_swap(&v1,&v2);
+        vec2_swap(&x1,&y1,&x2,&y2);
     }
-    if(v0.y > v1.y)
+    if(y0 > y1)
     {
-        vec2_swap(&v0,&v1);
+        vec2_swap(&x0,&y0,&x1,&y1);
     }
     // calc middle X and Y
-    int mY = v1.y;
-    int mX = (((v2.x - v0.x)*(v1.y - v0.y))/(v2.y - v0.y))+v0.x; 
-    // draw flat-bottom triangle
-
-    // draw flat-top triangle
+    int my = y1;
+    int mx = ((float)((x2 - x0)*(y1 - y0))/(float)(y2 - y0))+x0;
+    draw_flat_bottom_triangle(x0,y0,x1,y1,mx,my,color);
+    draw_flat_top_triangle(x0,y0,mx,my,x2,y2,color);
 }
 
-void draw_flat_bottom_triangle(vec2_t v0, vec2_t v1, vec2_t v2, uint32_t color)
+void draw_flat_bottom_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32_t color)
 {
     // start with v0 
-    // calc the slopes 
+    // calc the inverse slopes m = deltaX/deltY
+    float inv_slope_left = (float)(x1 - x0) / (y1 - y0);
+    float inv_slope_right = (float)(x2 - x0) / (y2 - y0);
+    float x_start = x0;
+    float x_end = x0;
     // loop from y0 to y2
-        // based on the slopes, calculate the new x_start and x_end
+    for(int i = y0; i <= y2;i++)
+    {
         // draw a line from x_start to x_end
+        //draw_line_DDA(x_start,i,x_end,i,color);
+        for(int j = x_start; j < x_end;j++)
+        {
+            draw_pixel(j,i,color);
+        }
+        // based on the slopes, calculate the new x_start and x_end
         // increment x_start and x_end for the next scanline
+        x_start += inv_slope_left;
+        x_end += inv_slope_right;
+    }
 }
 
-void draw_flat_top_triangle(vec2_t v0, vec2_t v1, vec2_t v2, uint32_t color)
+void draw_flat_top_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32_t color)
 {
 }

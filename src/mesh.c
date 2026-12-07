@@ -103,9 +103,17 @@ void draw_mesh(void)
         draw_rect(triangle->points[0].x, triangle->points[0].y, 3, 3, 0xFFFF00FF);
         draw_rect(triangle->points[1].x, triangle->points[1].y, 3, 3, 0xFFFF00FF);
         draw_rect(triangle->points[2].x, triangle->points[2].y, 3, 3, 0xFFFF00FF);
+
         if (show_faces)
         {
             draw_triangle(triangle->points[0].x,
+                          triangle->points[0].y,
+                          triangle->points[1].x,
+                          triangle->points[1].y,
+                          triangle->points[2].x,
+                          triangle->points[2].y,
+                          0xFFFF0000);
+             draw_filled_triangle(triangle->points[0].x,
                           triangle->points[0].y,
                           triangle->points[1].x,
                           triangle->points[1].y,
