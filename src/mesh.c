@@ -113,7 +113,7 @@ void draw_mesh(void)
                           triangle->points[2].x,
                           triangle->points[2].y,
                           0xFFFF0000);
-             draw_filled_triangle(triangle->points[0].x,
+              draw_filled_triangle(triangle->points[0].x,
                           triangle->points[0].y,
                           triangle->points[1].x,
                           triangle->points[1].y,
