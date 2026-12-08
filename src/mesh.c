@@ -101,6 +101,13 @@ void draw_mesh(void)
     for (int i = 0; i < triangle_length; i++)
     {
         triangle_t *triangle = dynArray_get_item(triangles_to_render, i);
+        if(show_vertex)
+        {
+            draw_rect(triangle->points[0].x, triangle->points[0].y, 3, 3, 0xFFFF00FF);
+            draw_rect(triangle->points[1].x, triangle->points[1].y, 3, 3, 0xFFFF00FF);
+            draw_rect(triangle->points[2].x, triangle->points[2].y, 3, 3, 0xFFFF00FF);
+        }
+
         if (show_faces)
         {
             draw_filled_triangle(triangle->points[0].x,

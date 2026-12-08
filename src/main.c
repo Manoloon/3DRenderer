@@ -93,6 +93,9 @@ int process_input(void)
                     if(rotation_speed.y > -0.1)
                         rotation_speed.y -=0.001;
                     return 0;
+                case SDLK_b:
+                    show_vertex = !show_vertex;
+                    return 0;
                 case SDLK_n:
                     show_wireframe = !show_wireframe;
                     return 0;

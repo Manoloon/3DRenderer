@@ -2,6 +2,7 @@
 
 bool is_app_running = false;
 bool show_faces = true;
+bool show_vertex = true;
 bool show_wireframe = true;
 bool turn_culling_on = true;
 int is_fullScreen = false;
