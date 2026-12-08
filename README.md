@@ -8,6 +8,7 @@ C11
 
 # Keys
 * c : turn on/off culling
+* n : turn on/off render wireframe
 * m : turn on/off render faces
 * w : rotate on Y axis positive
 * s : rotate on Y axis negative

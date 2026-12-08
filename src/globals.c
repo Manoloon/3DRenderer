@@ -2,6 +2,7 @@
 
 bool is_app_running = false;
 bool show_faces = true;
+bool show_wireframe = true;
 bool turn_culling_on = true;
 int is_fullScreen = false;
 uint32_t window_width = 640;

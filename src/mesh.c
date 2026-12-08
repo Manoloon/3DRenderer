@@ -106,14 +106,17 @@ void draw_mesh(void)
 
         if (show_faces)
         {
+            draw_filled_triangle(triangle->points[0].x,
+                                 triangle->points[0].y,
+                                 triangle->points[1].x,
+                                 triangle->points[1].y,
+                                 triangle->points[2].x,
+                                 triangle->points[2].y,
+                                 0xFFFF0000);
+        }
+        if (show_wireframe)
+        {
             draw_triangle(triangle->points[0].x,
-                          triangle->points[0].y,
-                          triangle->points[1].x,
-                          triangle->points[1].y,
-                          triangle->points[2].x,
-                          triangle->points[2].y,
-                          0xFFFF0000);
-              draw_filled_triangle(triangle->points[0].x,
                           triangle->points[0].y,
                           triangle->points[1].x,
                           triangle->points[1].y,

@@ -11,6 +11,7 @@
 // TODO : all of these to config ini file
 extern bool is_app_running;
 extern bool show_faces;
+extern bool show_wireframe;
 extern bool turn_culling_on;
 extern int is_fullScreen;
 extern uint32_t window_width;
