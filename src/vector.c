@@ -59,7 +59,7 @@ float vec2_dot_product(vec2_t a, vec2_t b)
 void vec2_normalized(vec2_t *vec)
 {
     float magnitud = vec2_length(*vec);
-    if (magnitud == 0)
+    if (magnitud  <= 1e-8f)
     {
         return;
     }
@@ -127,22 +127,18 @@ vec3_t vec3_cross_product(vec3_t a, vec3_t b)
 
 float vec3_dot3D(vec3_t a, vec3_t b)
 {
-    vec3_normalized(&a);
-    vec3_normalized(&b);
     return (a.x * b.x) + (a.y * b.y) + (a.z * b.z);
 }
 
 float vec3_dot2D(vec3_t a, vec3_t b)
 {
-    vec3_normalized(&a);
-    vec3_normalized(&b);
     return (a.x * b.x) + (a.y * b.y);
 }
 
 void vec3_normalized(vec3_t *vec)
 {
     float magnitud = vec3_length(*vec);
-    if (magnitud == 0)
+    if (magnitud  <= 1e-8f)
     {
         return;
     }

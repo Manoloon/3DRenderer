@@ -69,6 +69,7 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
             vec3_normalized(&normal);
             // phase 3 : find the cam ray vector by substracting the cam position from vecA
             vec3_t cam_ray = vec3_sub(camera, vecA);
+            vec3_normalized(&cam_ray);
             // phase 4 : take the dot product between the normal and the cam_ray
             float facing = vec3_dot3D(normal, cam_ray);
             // phase 5 : if the dot product < 0 return false;
