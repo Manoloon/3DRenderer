@@ -99,11 +99,7 @@ void draw_mesh(void)
     int triangle_length = (int)dynArray_get_length(triangles_to_render);
     for (int i = 0; i < triangle_length; i++)
     {
-        triangle_t *triangle = dynArray_get_item(triangles_to_render, i); //triangles_to_render[i];
-        draw_rect(triangle->points[0].x, triangle->points[0].y, 3, 3, 0xFFFF00FF);
-        draw_rect(triangle->points[1].x, triangle->points[1].y, 3, 3, 0xFFFF00FF);
-        draw_rect(triangle->points[2].x, triangle->points[2].y, 3, 3, 0xFFFF00FF);
-
+        triangle_t *triangle = dynArray_get_item(triangles_to_render, i);
         if (show_faces)
         {
             draw_filled_triangle(triangle->points[0].x,

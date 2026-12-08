@@ -2,20 +2,33 @@
 #include "display.h"
 #include "vector.h"
 
-void draw_filled_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32_t color)
+void single_swap(int *a, int *b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void draw_filled_triangle(int x0, int y0, int x1, int y1, int x2, int y2, uint32_t color)
 {
     // sort vectors by y
     if(y0 > y1)
     {
-        vec2_swap(&x0,&y0,&x1,&y1);
+        //vec2_swap(&x0,&y0,&x1,&y1);
+        single_swap(&x0,&x1);
+        single_swap(&y0,&y1);
     }
     if(y1 > y2)
     {
-        vec2_swap(&x1,&y1,&x2,&y2);
+        //vec2_swap(&x1,&y1,&x2,&y2);
+        single_swap(&x1,&x2);
+        single_swap(&y1,&y2);
     }
     if(y0 > y1)
     {
-        vec2_swap(&x0,&y0,&x1,&y1);
+        //vec2_swap(&x0,&y0,&x1,&y1);
+        single_swap(&x0,&x1);
+        single_swap(&y0,&y1);
     }
     if(y1 == y2)
     {
@@ -73,7 +86,7 @@ void draw_flat_top_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32_t 
         //draw_line_DDA(x_start,i,x_end,i,color);
         for(int j = x_start; j <= x_end;j++)
         {
-            draw_pixel(j,i,color);
+            draw_pixel(j,i,color|0xFF33AA33);
         }
         // based on the slopes, calculate the new x_start and x_end
         // Decrement x_start and x_end for the next scanline
