@@ -14,19 +14,16 @@ void draw_filled_triangle(int x0, int y0, int x1, int y1, int x2, int y2, uint32
     // sort vectors by y
     if(y0 > y1)
     {
-        //vec2_swap(&x0,&y0,&x1,&y1);
         single_swap(&x0,&x1);
         single_swap(&y0,&y1);
     }
     if(y1 > y2)
     {
-        //vec2_swap(&x1,&y1,&x2,&y2);
         single_swap(&x1,&x2);
         single_swap(&y1,&y2);
     }
     if(y0 > y1)
     {
-        //vec2_swap(&x0,&y0,&x1,&y1);
         single_swap(&x0,&x1);
         single_swap(&y0,&y1);
     }
