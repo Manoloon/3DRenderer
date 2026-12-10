@@ -116,7 +116,7 @@ void draw_mesh(void)
                                  triangle->points[1].y,
                                  triangle->points[2].x,
                                  triangle->points[2].y,
-                                 0xFFFF0000);
+                                 0xFF00FF00);
         }
         if (show_wireframe)
         {

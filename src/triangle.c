@@ -58,7 +58,7 @@ void draw_flat_bottom_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32
     {
         // draw a line from x_start to x_end
         float factor = 1.0f - (float) i / (y2);
-        uint32_t gradient = apply_gradient(color,factor);
+        uint32_t gradient = lerp_color(color,0xFF004400,factor);//apply_gradient(color,factor);
         if(x_start > x_end)
         {
             for(int j = x_end; j <= x_start;j++)
@@ -91,7 +91,7 @@ void draw_flat_top_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32_t 
     for(int i = y2; i >= y0;i--)
     {
         float factor = 1.0f - (float) i / (y2);
-        uint32_t gradient = apply_gradient(color,factor);
+        uint32_t gradient = lerp_color(color,0xFF004400,factor);//apply_gradient(color,factor);
         // draw a line from x_start to x_end
         if(x_start > x_end)
         {

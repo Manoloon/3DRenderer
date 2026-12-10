@@ -48,6 +48,22 @@ uint32_t apply_gradient(uint32_t color, float factor)
     return (alpha << 24) | (red << 16) | (green << 8) | blue;
 }
 
+uint32_t lerp_color(uint32_t colorA, uint32_t colorB, float factor)
+{
+    uint8_t redA = (colorA >> 16) & 0xFF;
+    uint8_t greenA = (colorA >> 8) & 0xFF;
+    uint8_t blueA = colorA & 0xFF;
+
+    uint8_t redB = (colorB >> 16) & 0xFF;
+    uint8_t greenB = (colorB >> 8) & 0xFF;
+    uint8_t blueB = colorB & 0xFF;
+    
+    uint8_t red = (redA - redB ) * factor;
+    uint8_t green = (greenA - greenB ) * factor;
+    uint8_t blue = (blueA - blueB ) * factor;
+    return (0xFF << 24) | (red << 16) | (green << 8) | blue;
+}
+
 vec2_t project2D(float FOV, vec3_t points)
 {
     vec2_t projected ={(points.x * FOV)/points.z,(points.y * FOV)/points.z};
