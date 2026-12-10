@@ -57,19 +57,20 @@ void draw_flat_bottom_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32
     for(int i = y0; i <= y2;i++)
     {
         // draw a line from x_start to x_end
-        //draw_line_DDA(x_start,i,x_end,i,color);
+        float factor = 1.0f - (float) i / (y2);
+        uint32_t gradient = apply_gradient(color,factor);
         if(x_start > x_end)
         {
             for(int j = x_end; j <= x_start;j++)
             {
-                draw_pixel(j,i,color);
+                draw_pixel(j,i,gradient);
             }
         }
         else
         {
             for(int j = x_start; j <= x_end;j++)
             {
-                draw_pixel(j,i,color);
+                draw_pixel(j,i,gradient);
             }
         }
         // based on the slopes, calculate the new x_start and x_end
@@ -89,19 +90,21 @@ void draw_flat_top_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32_t 
     // loop from y2 to y0
     for(int i = y2; i >= y0;i--)
     {
+        float factor = 1.0f - (float) i / (y2);
+        uint32_t gradient = apply_gradient(color,factor);
         // draw a line from x_start to x_end
         if(x_start > x_end)
         {
             for(int j = x_end; j <= x_start;j++)
             {
-                draw_pixel(j,i,color|0xFF33AA33);
+                draw_pixel(j,i,gradient);
             }
         }
         else
         {
             for(int j = x_start; j <= x_end;j++)
             {
-                draw_pixel(j,i,color|0xFF33AA33);
+                draw_pixel(j,i,gradient);
             }
         }
         // based on the slopes, calculate the new x_start and x_end

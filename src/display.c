@@ -36,7 +36,19 @@ bool init_window()
     return true;
 }
 
-vec2_t project2D(float FOV,vec3_t points) 
+uint32_t apply_gradient(uint32_t color, float factor)
+{
+    uint8_t alpha = (color >> 24) & 0xFF;
+    uint8_t red = (color >> 16) & 0xFF;
+    uint8_t green = (color >> 8) & 0xFF;
+    uint8_t blue = color & 0xFF;
+    red = (uint8_t) (red * factor);
+    green = (uint8_t) (green * factor);
+    blue = (uint8_t) (blue * factor);
+    return (alpha << 24) | (red << 16) | (green << 8) | blue;
+}
+
+vec2_t project2D(float FOV, vec3_t points)
 {
     vec2_t projected ={(points.x * FOV)/points.z,(points.y * FOV)/points.z};
     return projected;
