@@ -90,7 +90,6 @@ void draw_flat_top_triangle(int x0,int y0,int x1,int y1,int x2,int y2, uint32_t 
     for(int i = y2; i >= y0;i--)
     {
         // draw a line from x_start to x_end
-        //draw_line_DDA(x_start,i,x_end,i,color);
         if(x_start > x_end)
         {
             for(int j = x_end; j <= x_start;j++)
