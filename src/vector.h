@@ -40,5 +40,5 @@ float vec3_dot2D(vec3_t a , vec3_t b);
 vec3_t vec3_rotate_x(vec3_t vec,float angle);
 vec3_t vec3_rotate_y(vec3_t vec,float angle);
 vec3_t vec3_rotate_z(vec3_t vec,float angle);
-
+//void vec3_sort_by_depth(vec3_t& )
 #endif

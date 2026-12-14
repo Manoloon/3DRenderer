@@ -53,6 +53,7 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
             transform_vertex.z -= camera.z + 10;
             transformed_vertex[j] = transform_vertex;
         }
+        float tmp_avg_depth = (transformed_vertex[0].x + transformed_vertex[1].z + transformed_vertex[2].z )/3.0;
         // backface culling check
         if (turn_culling_on)
         {
@@ -86,11 +87,23 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
             projected_point.x += position.x;
             projected_point.y += position.y;
             projected_triangle.points[j] = projected_point;
+            projected_triangle.avg_depth = tmp_avg_depth;
         }
         uint8_t bSuccess = dynArray_push_back(triangles_to_render, &projected_triangle);
         if (bSuccess != 0)
         {
             exit(EXIT_FAILURE);
+        }
+    }
+    // TODO: sort the triangles_to_render by avg_depth
+    for(int i = 1; i < faces_num;i++)
+    {
+        void* itemA = dynArray_get_item(triangles_to_render,i-1);
+        void* itemB = dynArray_get_item(triangles_to_render,i);
+        if( itemA > itemB )
+        {
+            // TODO : implement swap into dynarray
+            // swap itemA for itemB
         }
     }
 }

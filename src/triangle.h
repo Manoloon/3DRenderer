@@ -24,6 +24,7 @@ typedef struct
 typedef struct
 {
     vec2_t points[3];
+    float avg_depth;
 }triangle_t;
 
 void single_swap(int* a,int* b);
