@@ -28,7 +28,7 @@ bool create_mesh(char *filename)
 }
 void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
 {
-    int faces_num = (int)dynArray_get_length(mesh.faces);
+    int faces_num = (int)dynArray_get_size(mesh.faces);
     mesh.rotation.x += rot_speed.x;
     mesh.rotation.y += rot_speed.y;
     mesh.rotation.z += rot_speed.z;
@@ -95,22 +95,38 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
             exit(EXIT_FAILURE);
         }
     }
-    // TODO: sort the triangles_to_render by avg_depth
-    for(int i = 1; i < faces_num;i++)
+    // Sorting triangles
+    int triangle_nums = dynArray_get_size(triangles_to_render);
+    for(int i = 1; i < triangle_nums;i++)
     {
-        void* itemA = dynArray_get_item(triangles_to_render,i-1);
-        void* itemB = dynArray_get_item(triangles_to_render,i);
-        if( itemA > itemB )
+        if(dynArray_is_empty(triangles_to_render))
         {
-            // TODO : implement swap into dynarray
-            // swap itemA for itemB
+            printf("triangles_to_render is empty\n");
+            return;
+        }
+        triangle_t* itemA = dynArray_get_item(triangles_to_render,i-1);
+        triangle_t* itemB = dynArray_get_item(triangles_to_render,i);
+        if(itemA == NULL) 
+        {
+            //printf("itemA is NULL\n");
+            continue;
+        }
+        if(itemB == NULL) 
+        {
+            //printf("itemB is NULL\n");
+            continue;
+        }
+        if( itemA->avg_depth > itemB->avg_depth )
+        {
+            printf("sorting\n");
+            dynArray_swap(triangles_to_render,i-1,i);
         }
     }
 }
 
 void draw_mesh(void)
 {
-    int triangle_length = (int)dynArray_get_length(triangles_to_render);
+    int triangle_length = (int)dynArray_get_size(triangles_to_render);
     for (int i = 0; i < triangle_length; i++)
     {
         triangle_t *triangle = dynArray_get_item(triangles_to_render, i);
