@@ -106,19 +106,12 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
         }
         triangle_t* itemA = dynArray_get_item(triangles_to_render,i-1);
         triangle_t* itemB = dynArray_get_item(triangles_to_render,i);
-        if(itemA == NULL) 
+        if(itemA == NULL || itemB == NULL) 
         {
-            //printf("itemA is NULL\n");
-            continue;
-        }
-        if(itemB == NULL) 
-        {
-            //printf("itemB is NULL\n");
             continue;
         }
         if( itemA->avg_depth > itemB->avg_depth )
         {
-            printf("sorting\n");
             dynArray_swap(triangles_to_render,i-1,i);
         }
     }
