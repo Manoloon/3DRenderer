@@ -16,7 +16,8 @@ add_executable(3DRenderer
     src/vector.c 
     src/triangle.c 
     src/gui.c
-    src/parser.c)
+    src/parser.c
+    src/matrix.c)
 
 # Include SDL2 headers
 target_include_directories(3DRenderer PRIVATE ${SDL2_INCLUDE_DIRS}
