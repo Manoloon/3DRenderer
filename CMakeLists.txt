@@ -10,14 +10,14 @@ find_package(UtilityDS REQUIRED)
 add_executable(3DRenderer 
     src/main.c 
     src/mesh.c
+    src/matrix.c
     src/display.c 
     src/exercises.c 
     src/globals.c
     src/vector.c 
     src/triangle.c 
     src/gui.c
-    src/parser.c
-    src/matrix.c)
+    src/parser.c)
 
 # Include SDL2 headers
 target_include_directories(3DRenderer PRIVATE ${SDL2_INCLUDE_DIRS}

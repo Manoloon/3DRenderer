@@ -12,6 +12,8 @@ typedef struct
     dynarray_t* vertices;
     dynarray_t* faces;
     vec3_t rotation;
+    vec3_t location;
+    vec3_t scale;
 }mesh_t;
 
 extern mesh_t mesh;

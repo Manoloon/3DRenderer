@@ -153,6 +153,18 @@ vec3_t vec3_rotate_z(vec3_t vec, float angle)
     return rotated;
 }
 
+vec3_t vec4_to_vec3(vec4_t vec4)
+{
+    vec3_t result = {vec4.x,vec4.y,vec4.z};
+    return result;
+}
+
+vec4_t vec3_to_vec4(vec3_t in_vec)
+{
+    vec4_t result = {in_vec.x,in_vec.y,in_vec.z,1.0};
+    return result;
+}
+
 vec3_t vec3_rotate_x(vec3_t vec, float angle)
 {
     vec3_t rotated = {.x = vec.x,

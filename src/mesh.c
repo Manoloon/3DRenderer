@@ -3,9 +3,16 @@
 #include "exercises.h"
 #include "globals.h"
 #include "parser.h"
+#include "matrix.h"
+#include "vector.h"
 #include "triangle.h"
 
-mesh_t mesh = {.vertices = NULL, .faces = NULL, .rotation = {0.0, 0.0, 0.0}};
+mesh_t mesh = {
+    .vertices = NULL, 
+    .faces = NULL, 
+    .rotation = {0.0, 0.0, 0.0},
+    .location = {0.0, 0.0, 0.0},
+    .scale = {1.0, 1.0, 1.0} };
 dynarray_t *triangles_to_render = NULL;
 
 bool create_mesh(char *filename)
@@ -29,10 +36,10 @@ bool create_mesh(char *filename)
 void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
 {
     int faces_num = (int)dynArray_get_size(mesh.faces);
-    mesh.rotation.x += rot_speed.x;
-    mesh.rotation.y += rot_speed.y;
-    mesh.rotation.z += rot_speed.z;
-
+    // mesh.rotation.x += rot_speed.x;
+    // mesh.rotation.y += rot_speed.y;
+    // mesh.rotation.z += rot_speed.z;
+    mat4_t matrix_scale = mat4_scale(mesh.scale.x,mesh.scale.y,mesh.scale.z);
     for (int i = 0; i < faces_num; i++)
     {
         face_t *current_face = dynArray_get_item(mesh.faces, i);
@@ -43,23 +50,24 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
 
         triangle_t projected_triangle;
         // Transform vertex
-        vec3_t transformed_vertex[3];
+        vec4_t transformed_vertices[3];
         for (int j = 0; j < 3; j++)
         {
-            vec3_t transform_vertex = *face_vertices[j];
-            transform_vertex = vec3_rotate_x(transform_vertex, mesh.rotation.x);
-            transform_vertex = vec3_rotate_y(transform_vertex, mesh.rotation.y);
-            transform_vertex = vec3_rotate_z(transform_vertex, mesh.rotation.z);
-            transform_vertex.z -= camera.z + 10;
-            transformed_vertex[j] = transform_vertex;
+            vec4_t transformed_vertex = vec3_to_vec4(*face_vertices[j]);
+            // transform_vertex = vec3_rotate_x(transform_vertex, mesh.rotation.x);
+            // transform_vertex = vec3_rotate_y(transform_vertex, mesh.rotation.y);
+            // transform_vertex = vec3_rotate_z(transform_vertex, mesh.rotation.z);
+            transformed_vertex = mat4_mult_vec4(matrix_scale,transformed_vertex);
+            transformed_vertex.z -= camera.z + 10;
+            transformed_vertices[j] = transformed_vertex;
         }
-        float tmp_avg_depth = (transformed_vertex[0].x + transformed_vertex[1].z + transformed_vertex[2].z )/3.0;
+        float tmp_avg_depth = (transformed_vertices[0].x + transformed_vertices[1].z + transformed_vertices[2].z )/3.0;
         // backface culling check
         if (turn_culling_on)
         {
-            vec3_t vecA = transformed_vertex[0];
-            vec3_t vecB = transformed_vertex[1];
-            vec3_t vecC = transformed_vertex[2];
+            vec3_t vecA = vec4_to_vec3(transformed_vertices[0]);
+            vec3_t vecB = vec4_to_vec3(transformed_vertices[1]);
+            vec3_t vecC = vec4_to_vec3(transformed_vertices[2]);
             // phase 1 : find vec B-A an C-A
             vec3_t diffBA = vec3_sub(vecB, vecA);
             vec3_normalized(&diffBA);
@@ -83,7 +91,7 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
         // Project them only if not being culled
         for (int j = 0; j < 3; j++)
         {
-            vec2_t projected_point = project2D(FOV, transformed_vertex[j]);
+            vec2_t projected_point = project2D(FOV, vec4_to_vec3(transformed_vertices[j]));
             projected_point.x += position.x;
             projected_point.y += position.y;
             projected_triangle.points[j] = projected_point;
