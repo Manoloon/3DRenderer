@@ -39,6 +39,12 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
     // mesh.rotation.x += rot_speed.x;
     // mesh.rotation.y += rot_speed.y;
     // mesh.rotation.z += rot_speed.z;
+    mesh.scale.x += 0.001;
+    mesh.scale.y += 0.001;
+    mesh.location.x += 0.005;
+    mesh.location.z = camera.z + 10;
+    
+    mat4_t matrix_translation = mat4_translation(mesh.location.x,mesh.location.y,mesh.location.z);
     mat4_t matrix_scale = mat4_scale(mesh.scale.x,mesh.scale.y,mesh.scale.z);
     for (int i = 0; i < faces_num; i++)
     {
@@ -58,7 +64,7 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
             // transform_vertex = vec3_rotate_y(transform_vertex, mesh.rotation.y);
             // transform_vertex = vec3_rotate_z(transform_vertex, mesh.rotation.z);
             transformed_vertex = mat4_mult_vec4(matrix_scale,transformed_vertex);
-            transformed_vertex.z -= camera.z + 10;
+            transformed_vertex = mat4_mult_vec4(matrix_translation,transformed_vertex);
             transformed_vertices[j] = transformed_vertex;
         }
         float tmp_avg_depth = (transformed_vertices[0].x + transformed_vertices[1].z + transformed_vertices[2].z )/3.0;

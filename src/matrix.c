@@ -16,6 +16,37 @@ mat4_t mat4_scale(float scale_x, float scale_y, float scale_z)
     return result;
 }
 
+mat4_t mat4_translation(float tx, float ty, float tz)
+{
+    /*
+    | 1,0,0,tx |
+    | 0,1,0,ty |
+    | 0,0,1,tz |
+    | 0,0,0,1  |
+    */
+   mat4_t result = mat4_get_identity();
+   result.m[0][3] = tx;
+   result.m[1][3] = ty;
+   result.m[2][3] = tz;
+   result.m[3][3] = 1; 
+return result;
+}
+
+mat4_t mat4_rotation_x(float angle)
+{
+    return mat4_t();
+}
+
+mat4_t mat4_rotation_y(float angle)
+{
+    return mat4_t();
+}
+
+mat4_t mat4_rotation_z(float angle)
+{
+    return mat4_t();
+}
+
 mat4_t mat4_get_identity()
 {
     mat4_t identity_mat = {{
