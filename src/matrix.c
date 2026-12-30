@@ -1,3 +1,4 @@
+#include <math.h>
 #include "matrix.h"
 
 mat4_t mat4_scale(float scale_x, float scale_y, float scale_z)
@@ -34,17 +35,56 @@ return result;
 
 mat4_t mat4_rotation_x(float angle)
 {
-    return mat4_t();
+    /*
+    | 1  0     0   0 |
+    | 0 cosA -sinA 0 |
+    | 0 sinA  cosA 0 |
+    | 0  0     0   1 |
+    */
+    float sin_angle = sin(angle);
+    float cos_angle = cos(angle);
+    mat4_t m = mat4_get_identity();
+    m.m[1][1] = cos_angle;
+    m.m[1][2] = -sin_angle;
+    m.m[2][1] = sin_angle;
+    m.m[2][2] = cos_angle;
+    return m;
 }
 
 mat4_t mat4_rotation_y(float angle)
 {
-    return mat4_t();
+    /*
+    | cosA  0 sinA 0 |
+    | 0     1  0   0 |
+    | -sinA 0 cosA 0 |
+    | 0     0  0   1 |
+    */
+    float sin_angle = sin(angle);
+    float cos_angle = cos(angle);
+    mat4_t m = mat4_get_identity();
+    m.m[0][0] = cos_angle;
+    m.m[0][2] = sin_angle;
+    m.m[2][0] = -sin_angle;
+    m.m[2][2] = cos_angle;
+    return m;
 }
 
 mat4_t mat4_rotation_z(float angle)
 {
-    return mat4_t();
+    /*
+    | cosA -sinA 0  0 |
+    | sinA cosA  0  0 |
+    | 0     0    1  0 |
+    | 0     0    0  1 |
+    */
+   float sin_angle = sin(angle);
+   float cos_angle = cos(angle);
+   mat4_t m = mat4_get_identity();
+   m.m[0][0] = cos_angle;
+   m.m[0][1] = -sin_angle;
+   m.m[1][0] = sin_angle;
+   m.m[1][1] = cos_angle;
+    return m;
 }
 
 mat4_t mat4_get_identity()

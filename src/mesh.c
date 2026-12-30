@@ -36,16 +36,19 @@ bool create_mesh(char *filename)
 void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
 {
     int faces_num = (int)dynArray_get_size(mesh.faces);
-    // mesh.rotation.x += rot_speed.x;
-    // mesh.rotation.y += rot_speed.y;
-    // mesh.rotation.z += rot_speed.z;
+    mesh.rotation.x += rot_speed.x;
+    mesh.rotation.y += rot_speed.y;
+    mesh.rotation.z += rot_speed.z;
     mesh.scale.x += 0.001;
     mesh.scale.y += 0.001;
-    mesh.location.x += 0.005;
     mesh.location.z = camera.z + 10;
     
-    mat4_t matrix_translation = mat4_translation(mesh.location.x,mesh.location.y,mesh.location.z);
     mat4_t matrix_scale = mat4_scale(mesh.scale.x,mesh.scale.y,mesh.scale.z);
+    mat4_t matrix_translation = mat4_translation(mesh.location.x,mesh.location.y,mesh.location.z);
+    mat4_t matrix_rotation_x = mat4_rotation_x(mesh.rotation.x);
+    mat4_t matrix_rotation_y = mat4_rotation_y(mesh.rotation.y);
+    mat4_t matrix_rotation_z = mat4_rotation_z(mesh.rotation.z);
+
     for (int i = 0; i < faces_num; i++)
     {
         face_t *current_face = dynArray_get_item(mesh.faces, i);
@@ -60,10 +63,10 @@ void update_mesh(vec2_t position, float FOV, vec3_t rot_speed, vec3_t camera)
         for (int j = 0; j < 3; j++)
         {
             vec4_t transformed_vertex = vec3_to_vec4(*face_vertices[j]);
-            // transform_vertex = vec3_rotate_x(transform_vertex, mesh.rotation.x);
-            // transform_vertex = vec3_rotate_y(transform_vertex, mesh.rotation.y);
-            // transform_vertex = vec3_rotate_z(transform_vertex, mesh.rotation.z);
             transformed_vertex = mat4_mult_vec4(matrix_scale,transformed_vertex);
+            transformed_vertex = mat4_mult_vec4(matrix_rotation_x,transformed_vertex);
+            transformed_vertex = mat4_mult_vec4(matrix_rotation_y,transformed_vertex);
+            transformed_vertex = mat4_mult_vec4(matrix_rotation_z,transformed_vertex);
             transformed_vertex = mat4_mult_vec4(matrix_translation,transformed_vertex);
             transformed_vertices[j] = transformed_vertex;
         }
